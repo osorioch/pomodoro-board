@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Board</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🍅 Focus Board</h1>
+    <div class="topbar-actions">
+      <div class="sound-menu">
+        <button id="soundBtn" title="Sound settings">🔊</button>
+        <div id="soundPanel" class="sound-panel hidden">
+          <label class="sound-panel-row">
+            <span>Sound</span>
+            <select id="soundSelect">
+              <option value="bell">Bell</option>
+              <option value="chime">Chime</option>
+              <option value="digital">Digital</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label class="sound-panel-row">
+            <span>Volume</span>
+            <input type="range" id="volumeSlider" min="0" max="100" value="70">
+          </label>
+          <label class="sound-panel-row checkbox-row">
+            <input type="checkbox" id="muteCheckbox">
+            <span>Mute</span>
+          </label>
+          <button id="testSoundBtn" class="secondary-btn test-sound-btn" type="button">Test sound</button>
+        </div>
+      </div>
+      <button id="themeBtn" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <section class="timer-section">
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="work">Work</button>
+      <button class="mode-tab" data-mode="short">Short Break</button>
+      <button class="mode-tab" data-mode="long">Long Break</button>
+    </div>
+
+    <div class="timer-display">
+      <svg class="progress-ring" width="240" height="240" viewBox="0 0 240 240">
+        <circle class="progress-ring__bg" cx="120" cy="120" r="108" />
+        <circle class="progress-ring__fg" cx="120" cy="120" r="108" />
+      </svg>
+      <div class="timer-text">
+        <span id="timeLeft">25:00</span>
+        <span id="activeTaskLabel" class="active-task-label"></span>
+      </div>
+    </div>
+
+    <div class="timer-controls">
+      <button id="startPauseBtn" class="primary-btn">Start</button>
+      <button id="resetBtn" class="secondary-btn">Reset</button>
+      <button id="skipBtn" class="secondary-btn">Skip</button>
+    </div>
+
+    <div class="session-counter">
+      Sessions completed today: <span id="sessionCount">0</span>
+    </div>
+  </section>
+
+  <section class="board-section">
+    <div class="column" data-status="todo">
+      <div class="column-header">
+        <h2>To Do</h2>
+        <span class="count" id="count-todo">0</span>
+      </div>
+      <form class="add-task-form" data-status="todo">
+        <input type="text" placeholder="Add a task..." required maxlength="120">
+        <button type="submit">+</button>
+      </form>
+      <div class="task-list" id="list-todo"></div>
+    </div>
+
+    <div class="column" data-status="doing">
+      <div class="column-header">
+        <h2>In Progress</h2>
+        <span class="count" id="count-doing">0</span>
+      </div>
+      <form class="add-task-form" data-status="doing">
+        <input type="text" placeholder="Add a task..." required maxlength="120">
+        <button type="submit">+</button>
+      </form>
+      <div class="task-list" id="list-doing"></div>
+    </div>
+
+    <div class="column" data-status="done">
+      <div class="column-header">
+        <h2>Done</h2>
+        <span class="count" id="count-done">0</span>
+      </div>
+      <form class="add-task-form" data-status="done">
+        <input type="text" placeholder="Add a task..." required maxlength="120">
+        <button type="submit">+</button>
+      </form>
+      <div class="task-list" id="list-done"></div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
